@@ -1,6 +1,17 @@
-# Finora
+<div align="center">
+
+# 💰 Finora
 
 **See where your money goes, across accounts and currencies.**
+
+![React 19](https://img.shields.io/badge/React-19-149ECA?style=flat&logo=react&logoColor=white)
+![TypeScript 6](https://img.shields.io/badge/TypeScript-6-3178C6?style=flat&logo=typescript&logoColor=white)
+![Capacitor 8](https://img.shields.io/badge/Capacitor-8-119EFF?style=flat&logo=capacitor&logoColor=white)
+![Supabase Backend](https://img.shields.io/badge/Supabase-Backend-208B5C?style=flat&logo=supabase&logoColor=white)
+
+</div>
+
+---
 
 Finora is a personal finance app for the web and Android. Record income, expenses, and transfers; organize accounts and categories; set spending budgets; and review cash flow from one dashboard. The interface is in Indonesian.
 
