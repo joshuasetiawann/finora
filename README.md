@@ -1,34 +1,82 @@
 # Finora
 
-Source code for the Finora personal finance app on Android and the web.
+**See where your money goes, across accounts and currencies.**
 
-## Database and account
+Finora is a personal finance app for the web and Android. Record income, expenses, and transfers; organize accounts and categories; set spending budgets; and review cash flow from one dashboard. The interface is in Indonesian.
 
-This repository contains **no database contents, Supabase schema or migration, credentials, or APK**. The Android app connects to a Supabase project configured locally at build time. Copy `.env.example` to `.env.local`, then enter your Supabase project URL and **publishable** key. `.env.local` is ignored by Git. Never place a service-role or secret key in the app.
+![Finora dashboard with sample accounts, cash flow, and budgets](docs/screenshots/overview.png)
 
-The app's personal sign-in screen uses the existing Finora Auth account. Set up that account and its `finora_workspaces` table in your own Supabase project before using the cloud build. The table setup and live data are intentionally outside this repository.
+*Local web demo captured from this repository on December 6, 2026. All balances and transactions shown are sample data.*
 
-## Build the Android app
+## What you can do
 
-Requirements: Node.js 24+, Java 21, and Android SDK platform 36.
+- Track cash, bank, e-wallet, and savings accounts.
+- Record transactions and transfers with categories, dates, and notes.
+- Review income, expenses, net cash flow, and category breakdowns.
+- Set category budgets and see remaining amounts and overspending warnings.
+- Work with multiple currencies using configured exchange rates.
+- Export reports and back up or restore workspace data.
+- Use a responsive web interface or build the Capacitor Android app.
+
+## Try the web app locally
+
+Requires **Node.js 24+** and npm.
+
+```bash
+git clone https://github.com/joshuasetiawann/finora.git
+cd finora
+npm ci
+npm run dev
+```
+
+Open **http://localhost:4173**. Without cloud configuration, the web app provides a local demo backed by SQLite in the ignored `data/` directory.
+
+## Local and cloud modes
+
+| Mode | Storage | Setup |
+| --- | --- | --- |
+| Local web demo | SQLite on the development machine | Run the commands above |
+| Supabase workspace | Your configured Supabase project | Configure Auth and the workspace table separately |
+| Android | Bundled interface with Supabase access | Configure cloud values before building |
+
+Copy [.env.example](.env.example) to `.env.local` for cloud configuration. Use your Supabase URL and **publishable key**. The personal sign-in screen expects an existing Finora Auth account and a `finora_workspaces` table.
+
+**This repository does not include the database contents, database schema or migrations, credentials, or a prebuilt APK.** Cloud setup is therefore not a one-command fresh installation. A Supabase service-role or secret key must never be included in the app.
+
+Exchange-rate conversion uses the rates configured in the workspace; do not assume live market rates.
+
+## Build for Android
+
+In addition to Node.js, install **Java 21** and **Android SDK platform 36**. The APK helper uses PowerShell:
 
 ```powershell
-npm ci
 Copy-Item .env.example .env.local
-# Edit .env.local with your Supabase URL and publishable key.
+# Set your Supabase URL and publishable key in .env.local.
 npm run android:apk
 ```
 
-The APK is generated at `artifacts/Finora-debug.apk` and is ignored by Git. It uses a debug signing key for direct installation. A store release requires a separate release signing key.
+Output: `artifacts/Finora-debug.apk`. This is a debug-signed build for testing; store distribution needs release signing.
 
-## Develop and verify
+## Development commands
 
-```powershell
-npm ci
-npm run dev
-npm test
-npm run lint
-npm run build
-```
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the local web app and API |
+| `npm run build` | Type-check and build the web interface |
+| `npm start` | Serve the production build with the local server |
+| `npm test` | Run the Node test suite |
+| `npm run lint` | Run Oxlint |
+| `npm run android:sync` | Build and synchronize the Android project |
 
-Open `http://localhost:4173`. The development server creates a local SQLite file under the ignored `data/` folder for its demo mode. This file is never part of the repository. The Android app bundles its interface and does not need the development server.
+## Inside the project
+
+| Path | Responsibility |
+| --- | --- |
+| `src/` | React screens, forms, cloud access, and native integration |
+| `shared/` | Finance calculations and workspace operations |
+| `server.mjs` | Local HTTP API and SQLite-backed demo |
+| `tests/` | Automated checks |
+| `android/` | Capacitor Android project |
+| `scripts/` | Build helpers |
+
+Built with React, TypeScript, Vite, Capacitor, Supabase, and Node.js.
